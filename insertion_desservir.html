@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Insertion d'un arrêt desservi</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <title>Insertion d'un arrêt desservi</title>
+</head>
+<body>
+    <h2>Ajouter une liaison Ligne-Arrêt</h2>
+    <form action="inserer_desservir.php" method="POST">
+        <label for="id_ligne">ID Ligne :</label>
+        <input type="number" id="id_ligne" name="id_ligne" required><br><br>
+        
+        <label for="id_arret">ID Arrêt :</label>
+        <input type="number" id="id_arret" name="id_arret" required><br><br>
+
+        <label for="ordre">Ordre :</label>
+        <input type="number" id="ordre" name="ordre" required><br><br>
+        
+         <input type="submit" value="Ajouter d'un arrêt desservi">
+    </form></div>
+</body></body>
+</body>
+</html>

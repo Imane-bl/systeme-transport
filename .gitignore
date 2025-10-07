@@ -1,0 +1,12 @@
+# Fichiers de configuration sensibles
+db_connection.php
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Fichiers temporaires
+*.tmp
+*.log

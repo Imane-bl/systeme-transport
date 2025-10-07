@@ -1,0 +1,193 @@
+🚍 Système de Gestion de Transport LIA
+Projet de gestion d'un système de transport public (Bus, Tramway, Funiculaire) développé avec PHP et PostgreSQL.
+
+
+📋 Fonctionnalités
+Le système permet de gérer :
+
+🚌 Lignes de transport (Bus, Tramway, Funiculaire)
+📍 Arrêts avec leurs adresses et types
+👤 Voyageurs inscrits dans le système
+🎫 Tickets de transport
+🔗 Relations Ligne-Arrêt (desservir)
+
+Actions disponibles
+Pour chaque entité, vous pouvez :
+
+➕ Ajouter de nouveaux enregistrements
+📋 Consulter la liste complète
+👁️ Voir les détails d'un élément
+✏️ Modifier les informations
+🗑️ Supprimer des enregistrements
+
+🛠️ Technologies utilisées
+
+Backend : PHP 8.4
+Base de données : PostgreSQL
+Frontend : HTML5, CSS3
+Design : Interface responsive avec dégradés modernes
+
+📦 Installation
+Prérequis
+
+PHP 8.0 ou supérieur
+PostgreSQL 12 ou supérieur
+Extension PHP PostgreSQL (php-pgsql)
+
+Instructions
+
+1-Cloner le repository
+
+git clone https://github.com/votre-username/systeme-transport.git
+cd systeme-transport
+
+2-Configurer la base de données
+
+Créez votre base PostgreSQL et les tables nécessaires (structure fournie séparément).
+
+3-Configurer la connexion
+
+cp db_connection.example.php db_connection.php
+nano db_connection.php
+
+Modifiez les paramètres :
+
+
+$db_host = 'localhost'; // ou votre serveur
+$db_name = 'votre_base';
+$db_user = 'votre_utilisateur';
+$db_pass = 'votre_mot_de_passe';
+
+4-Lancer le serveur
+
+
+php -S localhost:8000
+
+5-Accéder à l'application
+
+Ouvrez votre navigateur : http://localhost:8000
+
+📁 Structure du projet:
+
+
+
+Projet_Web_les_Fichies/
+├── index.php                    # Page d'accueil avec sélection de table
+├── table.php                    # Routeur pour afficher les tables
+├── db_connection.php            # Configuration BDD (non versionné)
+├── db_connection.example.php    # Exemple de configuration
+├── style.css                    # Styles CSS globaux
+│
+├── Table_Affichage.php         # Fonctions d'affichage des tables
+│
+├── Formulaires HTML (insertion)
+│   ├── insertion_ligne.html
+│   ├── insertion_arret.html
+│   ├── insertion_voyageur.html
+│   ├── insertion_ticket.html
+│   └── insertion_desservir.html
+│
+├── Scripts PHP (traitement insertion)
+│   ├── inserer_ligne.php
+│   ├── inserer_arret.php
+│   ├── inserer_voyageur.php
+│   ├── inserer_ticket.php
+│   └── inserer_desservir.php
+│
+├── Fonctions métier
+│   ├── fonctions_ligne.php
+│   ├── fonctions_arret.php
+│   ├── fonctions_voyageur.php
+│   ├── fonctions_ticket.php
+│   └── fonctions_desservir.php
+│
+├── Scripts de test
+│   ├── test_ligne.php
+│   ├── test_arret.php
+│   ├── test_voyageur.php
+│   ├── test_ticket.php
+│   └── test_desservir.php
+│
+└── Actions CRUD
+    ├── consulter.php           # Voir détails
+    ├── modifier.php            # Modifier enregistrement
+    └── supprimer.php           # Supprimer enregistrement
+
+Schéma de la base de données
+Tables principales
+g21_ligne
+
+id_ligne (PK)
+nom_ligne
+type_ligne (Bus/Tramway/Funiculaire)
+fréquence
+heure_début
+heure_fin
+capacite
+
+g21_arret
+
+id_arret (PK)
+nom_arret
+adresse_arret
+type_arret
+
+
+
+g21_voyageur
+
+id_voyageur (PK)
+nom
+prénom
+téléphone
+email
+id_ligne (FK)
+
+g21_ticket
+
+id_ticket (PK)
+type_ticket
+prix_ticket
+id_voyageur (FK)
+
+g21_desservir (table de liaison)
+
+id_ligne (FK)
+id_arret (FK)
+ordre
+
+
+
+🚀 Utilisation
+
+Page d'accueil : Sélectionnez la table à consulter
+Affichage : Visualisez tous les enregistrements
+Actions :
+
+Cliquez sur "Voir" pour les détails
+Cliquez sur "Modifier" pour éditer
+Cliquez sur "Supprimer" pour effacer (avec confirmation)
+
+
+Ajout : Utilisez le bouton "+ Ajouter" en haut de chaque liste
+
+--------------------------------------------------------------------
+
+🔧 Configuration avancée
+Variables de session
+Le projet utilise les sessions PHP pour mémoriser la table actuellement consultée :
+
+
+$_SESSION['table'] = 'g21_ligne'; // Par exemple  dans table_affichage
+
+
+
+Encodage
+Assurez-vous que votre base de données utilise l'encodage UTF-8 pour supporter les caractères accentués.
+📝 Notes de développement
+
+Les fonctions métier sont séparées dans des fichiers dédiés (fonctions_*.php)
+
+Chaque entité possède son propre formulaire HTML et script PHP de traitement
+
+Le fichier Table_Affichage.php centralise l'affichage avec jointures SQL;.

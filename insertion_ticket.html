@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insertion d'un ticket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formulaire d'insertion d'un nouveau ticket</h2>
+<div class="container">
+    <form action="inserer_ticket.php" method="POST">
+
+        <label for="prix_ticket">Prix du ticket :</label>
+        <input type="number" step="0.01" id="prix_ticket" name="prix_ticket" required>
+
+        <label for="type_ticket">Type de ticket :</label>
+        <input type="text" id="type_ticket" name="type_ticket" required>
+
+        <label for="id_voyageur">ID du voyageur :</label>
+        <input type="number" id="id_voyageur" name="id_voyageur" required>
+
+        <input type="submit" value="Ajouter le ticket">
+    </form>
+</div>
+
+</body>
+</html>

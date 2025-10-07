@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insertion d'un arrêt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Formulaire d'insertion d'un nouvel arrêt</h2>
+    <form action="inserer_arret.php" method="POST">
+     
+        <label for="nom_arret">Nom de l'arrêt :</label>
+        <input type="text" id="nom_arret" name="nom_arret" required>
+
+        <label for="adresse_arret">Adresse de l'arrêt :</label>
+        <input type="text" id="adresse_arret" name="adresse_arret" required>
+
+        <label for="type_arret">Type de l'arrêt :</label>
+        <select id="type_arret" name="type_arret" required>
+            <option value="Bus">Bus</option>
+            <option value="Tramway">Tramway</option>
+            <option value="Funiculaire">Funiculaire</option>
+        </select>
+
+        <input type="submit" value="Ajouter l'arrêt">
+    </form>
+</div>
+
+</body>
+</html>
+
+
